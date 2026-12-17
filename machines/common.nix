@@ -181,6 +181,10 @@ in
       enable = true;
       package = pkgs.niri-unstable;
     };
+    appimage = {
+      enable = true;
+      binfmt = true;
+    };
     hyprland = {
       enable = false;
       withUWSM = false;

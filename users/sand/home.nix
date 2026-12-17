@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   home.packages = [
@@ -89,7 +89,17 @@
     # };
   };
 
+  services.rex.enable = true;
+  programs = {
+    rex.enable = true;
+    ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+    };
+  };
+
   imports = [
+    inputs.rex.homeManagerModules.default
     ../../programs/clipsync
     # ../../modules/hyprland
     ../../modules/alacritty

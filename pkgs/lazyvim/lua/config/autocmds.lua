@@ -31,25 +31,9 @@ vim.api.nvim_create_user_command('NiriNavigate', function(opts)
   end
 end, { nargs = '?' })
 
--- Neovide
-vim.api.nvim_create_autocmd('UIEnter', {
-  group = vim.api.nvim_create_augroup('neovide', { clear = true }),
-  pattern = '*',
-  callback = function()
-    if vim.g.neovide then
-      local map = vim.keymap.set
-      map({ 'n', 'i', 'x' }, '<C-+>', '<cmd>lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1<CR>',
-        { silent = true, desc = 'Neovide Increase scale' })
-      map({ 'n', 'i', 'x' }, '<C-_>', '<cmd>lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1<CR>',
-        { silent = true, desc = 'Neovide Decrease scale' })
-      map({ 'n', 'i', 'x' }, '<C-)>', '<cmd>lua vim.g.neovide_scale_factor = 1<CR>',
-        { silent = true, desc = 'Neovide Reset scale' })
-    end
-  end,
-})
-
+-- Neovide (zoom keys live at the end of keymaps.lua)
 vim.api.nvim_create_autocmd('FocusGained', {
-  group = 'neovide',
+  group = vim.api.nvim_create_augroup('neovide', { clear = true }),
   pattern = '*',
   callback = function()
     if vim.g.neovide then

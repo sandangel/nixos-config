@@ -45,6 +45,12 @@
     # Do not follow nixpkgs so it can be built reliably
     # neovim.url = "github:nix-community/neovim-nightly-overlay";
 
+    # Rex terminal multiplexer (prebuilt, snapshot channel). Bump with `nix flake update rex`.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # For rust nightly toolchain (blink.cmp build)
     fenix.url = "github:nix-community/fenix";
     fenix.inputs.nixpkgs.follows = "nixpkgs";

@@ -256,3 +256,25 @@ map('n', 'crc', '<Plug>(abolish-coerce-word)c', { noremap = false, desc = 'Aboli
 map('n', 'cru', '<Plug>(abolish-coerce-word)u', { noremap = false, desc = 'Abolish Coerce UPPER_CASE' })
 map('n', 'cr-', '<Plug>(abolish-coerce-word)-', { noremap = false, desc = 'Abolish Coerce dash-case' })
 map('n', 'cr.', '<Plug>(abolish-coerce-word).', { noremap = false, desc = 'Abolish Coerce dot.case' })
+
+-- ─── Neovide ───────────────────────────────────────────────────────────────
+-- Here rather than in autocmds.lua: LazyVim loads that file after UIEnter when
+-- no file is opened, and the `<c-_>` delete above would remove the mapping.
+-- Also re-run on UIEnter for `neovide --server` attaches.
+
+local function neovide_zoom_keys()
+  if vim.g.neovide then
+    map({ 'n', 'i', 'x' }, '<C-+>', '<cmd>lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1<CR>',
+      { silent = true, desc = 'Neovide Increase scale' })
+    map({ 'n', 'i', 'x' }, '<C-_>', '<cmd>lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1<CR>',
+      { silent = true, desc = 'Neovide Decrease scale' })
+    map({ 'n', 'i', 'x' }, '<C-)>', '<cmd>lua vim.g.neovide_scale_factor = 1<CR>',
+      { silent = true, desc = 'Neovide Reset scale' })
+  end
+end
+
+neovide_zoom_keys()
+vim.api.nvim_create_autocmd('UIEnter', {
+  group = vim.api.nvim_create_augroup('neovide_zoom', { clear = true }),
+  callback = neovide_zoom_keys,
+})
